@@ -56,6 +56,9 @@ const DEFAULT_TOKEN = "";
 
 /** 读取用户私有配置，环境变量优先；只接受 PI_REMOTE_*，避免任意环境注入。 */
 function loadUserConfig(env: NodeJS.ProcessEnv = process.env): void {
+  // 只在 pi 进程内读取；单元测试/脚本直接 import 时不加载真实用户配置。
+  if (env.NODE_TEST_CONTEXT) return;
+  if (!env.PI_CODING_AGENT && !env.PI_SESSION_ID) return;
   const base = env.XDG_CONFIG_HOME ? path.resolve(env.XDG_CONFIG_HOME) : path.join(os.homedir(), ".config");
   const file = path.join(base, "pi-remote", "client.env");
   let text = "";

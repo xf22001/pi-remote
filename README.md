@@ -40,6 +40,8 @@ Pi-Remote attaches to a running [pi](https://github.com/earendil-works/pi) sessi
 > [!NOTE]
 > **Project Status Notice**: Pi-Remote is under active, rapid development and **still has many design flaws, rough edges, and potential bugs** across its architecture, UI/UX, and multi-platform behavior. Everyone is warmly welcome to test it out, report issues via [Issues](https://github.com/Xpropel/Pi-Remote/issues), and submit Pull Requests to help optimize and improve it together!
 
+> **This fork**: maintained at [xf22001/pi-remote](https://github.com/xf22001/pi-remote) on branch `xiaofei`. See [MAINTAINING.md](MAINTAINING.md) for upstream sync, client install, and systemd deployment.
+
 <p align="center">
   <img src="assets/readme/design-single.png" alt="Pi-Remote Desktop & Mobile UI preview" width="100%">
 </p>
