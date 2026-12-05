@@ -76,7 +76,7 @@ deploy/attach.sh --env ~/.config/pi-remote/client.env --init
 前台运行：
 
 ```bash
-deploy/attach.sh --env ~/.config/pi-remote/client.env
+deploy/attach.sh --env ~/.config/pi-remote/client.env --allow-remote
 ```
 
 systemd 用户服务：
