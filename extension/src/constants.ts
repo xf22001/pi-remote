@@ -1,3 +1,7 @@
+import * as fs from "node:fs";
+import * as os from "node:os";
+import * as path from "node:path";
+
 /**
  * pi-remote-sync —— 跑在本机 pi 进程内的多端同步扩展。
  *
@@ -42,6 +46,32 @@
 const DEFAULT_RELAY = "ws://127.0.0.1:7001";
 
 const DEFAULT_TOKEN = "";
+
+/** 读取用户私有配置，环境变量优先；只接受 PI_REMOTE_*，避免任意环境注入。 */
+function loadUserConfig(env: NodeJS.ProcessEnv = process.env): void {
+  const base = env.XDG_CONFIG_HOME ? path.resolve(env.XDG_CONFIG_HOME) : path.join(os.homedir(), ".config");
+  const file = path.join(base, "pi-remote", "client.env");
+  let text = "";
+  try {
+    text = fs.readFileSync(file, "utf8");
+  } catch {
+    return;
+  }
+  for (const line of text.split(/\r?\n/)) {
+    const m = /^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/.exec(line);
+    if (!m) continue;
+    const key = m[1];
+    if (!key.startsWith("PI_REMOTE_")) continue;
+    if (env[key]) continue;
+    let value = m[2];
+    if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+      value = value.slice(1, -1);
+    }
+    env[key] = value;
+  }
+}
+
+loadUserConfig();
 
 export const RELAY_URL = process.env.PI_REMOTE_RELAY || DEFAULT_RELAY;
 

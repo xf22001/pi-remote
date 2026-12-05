@@ -1,0 +1,17 @@
+[Unit]
+Description=pi-remote relay
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/pi-remote
+EnvironmentFile=%h/pi-remote/relay.env
+Environment=PATH=%h/.nvm/versions/node/v22.22.0/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=%h/.nvm/versions/node/v22.22.0/bin/node %h/pi-remote/relay/server.js
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=1048576
+
+[Install]
+WantedBy=default.target

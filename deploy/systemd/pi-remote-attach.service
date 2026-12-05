@@ -1,0 +1,18 @@
+[Unit]
+Description=pi-remote attach
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/pi-remote
+EnvironmentFile=%h/.config/pi-remote/client.env
+Environment=PI_REMOTE_SUPERVISED=1
+Environment=PATH=%h/.local/bin:%h/.nvm/versions/node/v22.22.0/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=%h/pi-remote/deploy/linux/supervise-attach.sh %h/pi-remote/deploy/attach.sh
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=1048576
+
+[Install]
+WantedBy=default.target

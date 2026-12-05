@@ -1,9 +1,10 @@
 node_modules/
 .env
+relay.env
+client.env
 relay/config.json
 logs/
 *.log
-web/
 data/
 backup/
 deploy/known_hosts

@@ -4,6 +4,18 @@
   "private": true,
   "description": "pi 多端同步：本机 pi 终端的实时镜像与远程消息注入（扩展 + 双端口中转服务器）",
   "type": "commonjs",
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "remote",
+    "relay",
+    "multi-session"
+  ],
+  "pi": {
+    "extensions": [
+      "./extension/pi-remote-sync.ts"
+    ]
+  },
   "engines": {
     "node": ">=22.18.0"
   },
